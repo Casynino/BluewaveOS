@@ -23,6 +23,8 @@ const securityHeaders = [
     : []),
 ];
 
+import { DEVELOPER_URL } from "./lib/nino-url.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* A production build can be made beside a running dev server for timing. */
@@ -69,6 +71,14 @@ const nextConfig = {
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  /* The developer's old page lived at /nino; his portfolio is its own site now
+     (owner, 30 Nov 2026). A permanent redirect keeps every old link working. */
+  async redirects() {
+    return [
+      { source: "/nino", destination: DEVELOPER_URL, permanent: true },
+      { source: "/nino/:path*", destination: DEVELOPER_URL, permanent: true },
+    ];
   },
 };
 

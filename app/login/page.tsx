@@ -5,6 +5,7 @@ import type { Metadata, Viewport } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { LoginForm } from "@/components/login-form";
+import { DEVELOPER_URL } from "@/lib/nino-url.mjs";
 import { AuthSwitch } from "@/components/site/auth-switch";
 import { LoginGate } from "./login-gate";
 import { LoginScene } from "./login-scene";
@@ -146,16 +147,19 @@ export default async function LoginPage({
               </p>
             </div>
           </LoginGate>
-          {/* Who made the system — one quiet line to Nino's page and work: the
+          {/* Who made the system — one quiet line to Nino's portfolio
+              (DEVELOPER_URL, owner, 30 Nov 2026), opening in a new tab: the
               system's name and "by Nino", worded like the other systems' sign-in
               pages ("The Distribution Chain by Nino", "Pad Distribution Chain by
               Nino"). The company's name is not repeated: the logo above says it
               (owner, 9 Nov 2026). */}
           <p className="mt-5 flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-white/55 max-md:fixed max-md:inset-x-0 max-md:bottom-[max(0.5rem,env(safe-area-inset-bottom))] max-md:z-10">
             <span>Sea Cargo System</span>
-            <Link
-              href="/nino"
-              aria-label="Sea Cargo System by Nino: see his work"
+            <a
+              href={DEVELOPER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sea Cargo System by Nino: see his work (opens in a new tab)"
               className="group -my-2 inline-flex min-h-10 items-center gap-1 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#40c0e8]"
             >
               by <span className="font-semibold text-white/80 transition-colors group-hover:text-[#40c0e8]">Nino</span>
@@ -164,7 +168,7 @@ export default async function LoginPage({
                 className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
                 aria-hidden
               />
-            </Link>
+            </a>
           </p>
         </section>
       </div>

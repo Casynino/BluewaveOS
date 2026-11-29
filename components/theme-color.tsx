@@ -21,13 +21,11 @@ export const BAR_COLOR = {
   scene: "#06142b", // the sign-in scene
   site: "#06131f", // the website's opening band and the register page (bw-night)
   verify: "#0a3350", // the pickup-note check page, navy in both looks
-  nino: "#06142b", // the developer's page, in the sign-in scene's navy
 } as const;
 
 function colourFor(pathname: string, theme: string | undefined) {
   if (pathname.startsWith("/login")) return BAR_COLOR.scene;
   if (pathname.startsWith("/v/")) return BAR_COLOR.verify;
-  if (pathname.startsWith("/nino")) return BAR_COLOR.nino;
   const inApp = pathname.startsWith("/app") || pathname.startsWith("/portal") || pathname.startsWith("/t/");
   if (!inApp) return BAR_COLOR.site;
   return theme === "dark" ? BAR_COLOR.dark : BAR_COLOR.light;

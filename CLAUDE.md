@@ -216,15 +216,14 @@ deleted.
   phone. The bottom bar has five real pages per desk and no "Menu" tab — the ☰
   in the top bar opens the menu (`mobile-tabbar.tsx`).
 
-## Developed by Nino (owner, 9 Nov 2026)
+## "by Nino" credit (owner, 30 Nov 2026)
 
-The sign-in page's foot links "Developed by Nino" to `/nino`, the developer's
-page copied from the Vegas project: every live project with a screenshot of its
-real home page (`public/nino`), the code on GitHub, and how to reach him. It
-names other companies as his clients, by the owner's choice — including other
-China → Tanzania cargo firms — so `tests/identity.test.ts` exempts
-`app/nino/work.ts`, and only that file. Lines on the cards come from each
-project's own site or README, never invented.
+The sign-in page's foot, "Sea Cargo System by Nino ↗", links to Nino's
+portfolio, https://www.casynino.com, in a new tab (`rel="noopener noreferrer"`).
+The address lives in one place, `lib/nino-url.mjs` (`DEVELOPER_URL`). The old
+in-app portfolio page (`/nino`, its pictures in `public/nino`) is gone: `/nino`
+and anything under it redirect permanently to the portfolio (`next.config.mjs`),
+and no file in the project may name another company (`tests/identity.test.ts`).
 
 ## Language
 
