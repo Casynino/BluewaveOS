@@ -5,7 +5,7 @@ import type { Metadata, Viewport } from "next";
 import { ArrowLeft } from "lucide-react";
 
 import { PortalAccess } from "@/components/site/portal-access";
-import { LoginScene } from "../login/login-scene";
+import { SceneFilm } from "../login/scene-film";
 import "../login/login.css";
 
 /* The register page is always the dark port scene, so the phone's bar is navy too. */
@@ -35,7 +35,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const reset = (await searchParams).mode === "reset";
   return (
     <div data-auth-scene className="relative isolate min-h-dvh overflow-hidden bg-[#06142b]">
-      <LoginScene />
+      <SceneFilm />
       <div className="relative z-10 flex min-h-dvh flex-col items-center px-5 pb-12 pt-[calc(env(safe-area-inset-top)+4.25rem)] md:justify-center md:pt-12">
         <Link
           href="/"
