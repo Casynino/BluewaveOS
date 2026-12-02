@@ -194,8 +194,11 @@ deleted.
   the scene, each word opening its own plain card as a pop-up
   (`app/login/login-gate.tsx`); Create account is the phone-first register flow
   (`PortalAccess`). The cards stay clean: no edge light, shine or glint. The
-  scene is a looping 3D film of BlueWave's port at night (warehouse, colourful
-  yard, cranes loading a ship, ships sailing out): `scripts/scene/world.py`
+  scene is a looping 3D film of BlueWave's route at night, the camera moving
+  between the two ports: the Foshan warehouse (China's flag, loading, cranes
+  loading a ship) across the water from the Dar es Salaam warehouse
+  (Tanzania's flag, unloading, customers collecting), ships between:
+  `scripts/scene/world.py`
   renders `public/scene/{landscape,portrait}{,-poster}.webp` with the small
   renderer copied from ZELab (`scripts/scene/r3d.py`, Python + Pillow);
   `app/login/scene-film.tsx` shows the poster at once and the film only on a
